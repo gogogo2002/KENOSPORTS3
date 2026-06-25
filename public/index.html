@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>KENO — Equipaciones · Diseño · Sponsors</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --k:#0A0A0A;
+  --w:#FFFFFF;
+  --g:#F5F5F3;
+  --rule:#E0E0DE;
+  --sub:#888884;
+  --acc:#0A0A0A;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Archivo',sans-serif;font-weight:300;background:var(--w);color:var(--k);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:100%;object-fit:cover}
+::selection{background:var(--k);color:var(--w)}
+::-webkit-scrollbar{width:2px}
+::-webkit-scrollbar-thumb{background:var(--k)}
+
+/* TICKER */
+.ticker{background:var(--k);height:34px;overflow:hidden;display:flex;align-items:center}
+.ticker-inner{display:flex;animation:tick 35s linear infinite;white-space:nowrap}
+.ticker-item{padding:0 28px;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.ticker-item strong{color:rgba(255,255,255,.9);font-weight:500}
+.ticker-sep{color:rgba(255,255,255,.25);padding:0 2px;display:inline-flex;align-items:center}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
+nav.scrolled{border-bottom-color:var(--rule)}
+.nav-inner{max-width:1400px;margin:0 auto;padding:0 40px;height:64px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:'Archivo Black',sans-serif;font-size:20px;letter-spacing:8px;color:var(--k);text-decoration:none;cursor:pointer;background:none;border:none}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--sub);text-decoration:none;transition:color .15s}
+.nav-links a:hover{color:var(--k)}
+.nav-cta{font-size:11px;letter-spacing:2px;text-transform:uppercase;background:var(--k);color:var(--w);border:none;padding:12px 24px;cursor:pointer;font-family:'Archivo',sans-serif;font-weight:500;transition:background .15s}
+.nav-cta:hover{background:#333}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:22px;height:1.5px;background:var(--k);transition:all .2s}
+
+/* HERO */
+.hero{position:relative;height:calc(100vh - 98px);min-height:520px;overflow:hidden;display:flex;flex-direction:column}
+.hero-img{position:absolute;inset:0}
+.hero-img img{filter:grayscale(100%) contrast(1.08)}
+.hero-overlay{position:absolute;inset:0;background:rgba(0,0,0,.08)}
+.hero-content{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:0 40px 0}
+.hero-headline{font-family:'Archivo Black',sans-serif;font-size:clamp(52px,8vw,120px);line-height:.88;text-transform:uppercase;color:var(--k);letter-spacing:-2px;margin-bottom:0}
+.hero-sub-row{display:flex;align-items:flex-end;justify-content:space-between;padding:28px 40px 40px;position:relative;z-index:2}
+.hero-desc{font-size:14px;color:rgba(0,0,0,.55);line-height:1.75;max-width:380px}
+.hero-actions{display:flex;gap:12px}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:3px solid var(--k)}
+.stat{padding:28px 32px;border-right:1px solid var(--rule)}
+.stat:last-child{border-right:none}
+.stat-num{font-family:'Archivo Black',sans-serif;font-size:clamp(36px,4vw,52px);line-height:1;color:var(--k)}
+.stat-label{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--sub);margin-top:6px}
+
+/* SECTION BASE */
+.section{padding:80px 0}
+.section-inner{max-width:1400px;margin:0 auto;padding:0 40px}
+.section-eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--sub);margin-bottom:16px}
+.section-title{font-family:'Archivo Black',sans-serif;font-size:clamp(40px,6vw,88px);line-height:.88;text-transform:uppercase;letter-spacing:-1px}
+.section-title.inv{color:var(--w)}
+.divider{height:1px;background:var(--rule)}
+
+/* SERVICIOS */
+.servicios{background:var(--w)}
+.servicios-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;margin-top:60px}
+.accordion-item{border-top:1px solid var(--rule)}
+.accordion-item:last-child{border-bottom:1px solid var(--rule)}
+.accordion-btn{width:100%;display:flex;justify-content:space-between;align-items:center;padding:20px 0;background:none;border:none;cursor:pointer;text-align:left}
+.accordion-label{font-family:'Archivo Black',sans-serif;font-size:14px;letter-spacing:2px;text-transform:uppercase}
+.accordion-icon{font-size:22px;color:var(--sub);transition:transform .25s;flex-shrink:0}
+.accordion-icon.open{transform:rotate(45deg)}
+.accordion-body{display:none;padding:0 0 20px;font-size:13px;color:var(--sub);line-height:1.75;max-width:480px}
+.accordion-body.open{display:block}
+
+/* PROCESO */
+.proceso{background:var(--k);padding:80px 0}
+.proceso-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:60px;border:1px solid rgba(255,255,255,.1)}
+.paso{padding:44px 36px;border-right:1px solid rgba(255,255,255,.1)}
+.paso:last-child{border-right:none}
+.paso-num{font-family:'Archivo Black',sans-serif;font-size:80px;color:rgba(255,255,255,.07);line-height:1;margin-bottom:20px}
+.paso-title{font-family:'Archivo Black',sans-serif;font-size:16px;letter-spacing:1px;text-transform:uppercase;color:var(--w);margin-bottom:10px}
+.paso-desc{font-size:13px;color:rgba(255,255,255,.4);line-height:1.7}
+
+/* PARA QUIEN */
+.audiencias{background:var(--w)}
+.tabs{display:flex;border-bottom:1px solid var(--rule);margin-bottom:0}
+.tab-btn{padding:16px 32px;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;font-family:'Archivo',sans-serif;font-weight:500;color:var(--sub);transition:all .2s;margin-bottom:-1px}
+.tab-btn.active{color:var(--k);border-bottom-color:var(--k)}
+.tab-panel{display:none;grid-template-columns:1fr 1fr;min-height:480px}
+.tab-panel.active{display:grid}
+.tab-img{position:relative;overflow:hidden}
+.tab-img img{filter:grayscale(100%) contrast(1.05)}
+.tab-content{padding:52px 48px;background:var(--g);display:flex;flex-direction:column;justify-content:space-between}
+.tab-eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--sub);margin-bottom:12px}
+.tab-title{font-family:'Archivo Black',sans-serif;font-size:clamp(24px,3vw,36px);text-transform:uppercase;line-height:.9;margin-bottom:20px}
+.tab-desc{font-size:13px;color:var(--sub);line-height:1.75;margin-bottom:24px}
+.tab-list{list-style:none;border-top:1px solid var(--rule);margin-bottom:28px}
+.tab-list li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:12px;color:var(--sub)}
+.tab-list li::before{content:'—';color:var(--k);flex-shrink:0}
+.tab-price{font-family:'Archivo Black',sans-serif;font-size:32px;margin-bottom:4px}
+.tab-price-note{font-size:11px;color:var(--sub);margin-bottom:20px}
+
+/* CALCULADOR */
+.calc{background:var(--k);padding:80px 0}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:52px}
+.calc-controls{background:#141414;padding:44px 40px}
+.calc-result{background:#0E0E0E;padding:44px 40px;display:flex;flex-direction:column;justify-content:space-between}
+.calc-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:14px;display:flex;justify-content:space-between;align-items:baseline}
+.calc-label strong{font-family:'Archivo Black',sans-serif;font-size:20px;color:var(--w);letter-spacing:0;font-weight:400}
+.range-input{width:100%;height:4px;background:rgba(255,255,255,.12);outline:none;border:none;padding:0;cursor:pointer;-webkit-appearance:none;appearance:none;margin-bottom:8px}
+.range-input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;background:var(--w);border-radius:50%;cursor:pointer}
+.range-input::-moz-range-thumb{width:18px;height:18px;background:var(--w);border-radius:50%;cursor:pointer;border:none}
+.radio-group{display:flex;flex-direction:column;gap:0;margin-bottom:28px}
+.radio-btn{display:flex;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.06);cursor:pointer;background:none;border-left:none;border-right:none;border-top:none;text-align:left;width:100%}
+.radio-dot{width:14px;height:14px;border-radius:50%;border:1.5px solid rgba(255,255,255,.2);flex-shrink:0;transition:all .15s}
+.radio-dot.sel{background:var(--w);border-color:var(--w)}
+.radio-text{font-size:12px;color:rgba(255,255,255,.4);transition:color .15s}
+.radio-text.sel{color:var(--w)}
+.radio-sub{font-size:11px;color:rgba(255,255,255,.25);margin-top:1px}
+.result-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:10px}
+.result-big{font-family:'Archivo Black',sans-serif;font-size:clamp(56px,8vw,88px);color:var(--w);line-height:1;transition:color .3s}
+.result-big.zero{color:#4ADE80}
+.result-saving{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);padding:8px 16px;margin-top:14px}
+.result-saving span{font-size:11px;color:rgba(255,255,255,.4)}
+.result-saving strong{font-family:'Archivo Black',sans-serif;font-size:18px;color:var(--w)}
+.bar-wrap{margin-bottom:12px}
+.bar-row{display:flex;justify-content:space-between;margin-bottom:6px}
+.bar-row span{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.3)}
+.bar-row strong{font-family:'Archivo Black',sans-serif;font-size:16px;color:rgba(255,255,255,.4)}
+.bar-track{height:3px;background:rgba(255,255,255,.08)}
+.bar-fill{height:100%;background:rgba(255,255,255,.2);transition:width .4s ease}
+.bar-fill.green{background:#4ADE80}
+
+/* CASOS */
+.casos{background:var(--w);padding:80px 0}
+.casos-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--rule);margin-top:52px}
+.caso{padding:36px 32px;border-right:1px solid var(--rule);display:flex;flex-direction:column}
+.caso:last-child{border-right:none}
+.caso-tipo{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--sub);margin-bottom:14px}
+.caso-sit{font-size:13px;color:var(--sub);line-height:1.75;margin-bottom:16px;flex:1}
+.caso-bottom{border-top:1px solid var(--rule);padding-top:16px}
+.caso-res{font-size:13px;color:var(--k);line-height:1.65;margin-bottom:14px}
+.caso-pct{font-family:'Archivo Black',sans-serif;font-size:36px;color:var(--k)}
+.caso-pct-note{font-size:11px;color:var(--sub)}
+
+/* FAQ */
+.faq{background:var(--g);padding:80px 0}
+.faq-list{border:1px solid var(--rule);margin-top:52px;max-width:860px;margin-left:auto;margin-right:auto}
+.faq-item{border-bottom:1px solid var(--rule)}
+.faq-item:last-child{border-bottom:none}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 28px;background:none;border:none;cursor:pointer;text-align:left;transition:background .15s}
+.faq-q:hover,.faq-q.open{background:var(--w)}
+.faq-q-text{font-size:14px;font-weight:500;color:var(--k);line-height:1.5}
+.faq-q.open .faq-q-text{color:var(--k)}
+.faq-icon{font-size:20px;color:var(--sub);flex-shrink:0;transition:transform .25s}
+.faq-icon.open{transform:rotate(45deg)}
+.faq-a{display:none;padding:0 28px 22px;font-size:13px;color:var(--sub);line-height:1.8;background:var(--w);border-top:1px solid var(--rule)}
+.faq-a.open{display:block}
+
+/* CONTACTO */
+.contacto{background:var(--k)}
+.contacto-grid{display:grid;grid-template-columns:1fr 1fr;min-height:600px}
+.contacto-left{padding:72px 52px 72px 40px;display:flex;flex-direction:column;justify-content:center;border-right:1px solid rgba(255,255,255,.08)}
+.contacto-right{padding:72px 40px 72px 52px;background:#0C0C0C;display:flex;flex-direction:column;justify-content:center}
+.contacto-title{font-family:'Archivo Black',sans-serif;font-size:clamp(36px,4vw,60px);text-transform:uppercase;color:var(--w);line-height:.88;margin-bottom:20px}
+.contacto-desc{font-size:14px;color:rgba(255,255,255,.38);line-height:1.75;margin-bottom:36px;max-width:380px}
+.contacto-points{list-style:none;border-top:1px solid rgba(255,255,255,.07)}
+.contacto-points li{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.cp-num{font-size:10px;letter-spacing:2px;color:rgba(255,255,255,.25);flex-shrink:0;width:18px;margin-top:3px}
+.cp-title{font-size:13px;color:var(--w);font-weight:500;display:block;margin-bottom:2px}
+.cp-desc{font-size:12px;color:rgba(255,255,255,.3)}
+/* Form */
+.tipo-tabs{display:flex;border:1px solid rgba(255,255,255,.12);margin-bottom:0}
+.tipo-tab{flex:1;padding:12px 8px;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-family:'Archivo',sans-serif;font-weight:500;background:transparent;color:rgba(255,255,255,.3);border:none;border-right:1px solid rgba(255,255,255,.12);cursor:pointer;transition:all .15s}
+.tipo-tab:last-child{border-right:none}
+.tipo-tab.active{background:var(--w);color:var(--k)}
+.form-fields{border:1px solid rgba(255,255,255,.12);border-top:none;padding:28px 24px;display:flex;flex-direction:column;gap:16px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.3)}
+.field input,.field select{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:var(--w);font-family:'Archivo',sans-serif;font-size:13px;font-weight:300;padding:11px 14px;outline:none;transition:border-color .15s;-webkit-appearance:none;border-radius:0}
+.field input:focus,.field select:focus{border-color:rgba(255,255,255,.35)}
+.field input::placeholder{color:rgba(255,255,255,.2)}
+.field select option{background:#141414;color:var(--w)}
+.check-row{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.check-row input[type=checkbox]{width:15px;height:15px;flex-shrink:0;margin-top:2px;accent-color:var(--w)}
+.check-row span{font-size:12px;color:rgba(255,255,255,.35);line-height:1.6}
+.submit-btn{background:var(--w);color:var(--k);border:none;font-family:'Archivo',sans-serif;font-weight:500;font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:15px;cursor:pointer;transition:background .15s;width:100%}
+.submit-btn:hover{background:#e8e8e8}
+.form-note{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.2);text-align:center}
+.success-msg{text-align:center;padding:48px 20px;display:none}
+.success-msg.show{display:block}
+.success-check{width:52px;height:52px;border:1px solid rgba(255,255,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:20px;color:var(--w)}
+.success-title{font-family:'Archivo Black',sans-serif;font-size:28px;color:var(--w);text-transform:uppercase;margin-bottom:10px}
+.success-desc{font-size:13px;color:rgba(255,255,255,.35);line-height:1.75}
+
+/* FOOTER */
+footer{background:var(--k)}
+.footer-cta{padding:60px 40px;text-align:center;border-bottom:1px solid rgba(255,255,255,.07)}
+.footer-cta-title{font-family:'Archivo Black',sans-serif;font-size:clamp(28px,4vw,52px);text-transform:uppercase;color:var(--w);line-height:.9;margin-bottom:20px}
+.footer-grid{max-width:1400px;margin:0 auto;padding:44px 40px 32px;display:grid;grid-template-columns:1.8fr 1fr 1fr;gap:40px}
+.footer-brand{font-family:'Archivo Black',sans-serif;font-size:20px;letter-spacing:8px;color:var(--w);margin-bottom:10px}
+.footer-tagline{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.2);line-height:1.8}
+.footer-col-title{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.2);margin-bottom:16px}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-links a,.footer-links button{font-size:12px;color:rgba(255,255,255,.38);text-decoration:none;background:none;border:none;cursor:pointer;font-family:'Archivo',sans-serif;padding:0;text-align:left;transition:color .15s}
+.footer-links a:hover,.footer-links button:hover{color:var(--w)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.06);max-width:1400px;margin:0 auto;padding:14px 40px;display:flex;justify-content:space-between}
+.footer-copy{font-size:10px;color:rgba(255,255,255,.15);letter-spacing:1px}
+
+/* BUTTONS */
+.btn{display:inline-block;font-family:'Archivo',sans-serif;font-weight:500;font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:14px 28px;border:1.5px solid transparent;cursor:pointer;transition:all .15s;text-decoration:none;border-radius:0;white-space:nowrap;background:none}
+.btn-k{background:var(--k);color:var(--w);border-color:var(--k)}
+.btn-k:hover{background:#333;border-color:#333}
+.btn-w{background:var(--w);color:var(--k);border-color:var(--w)}
+.btn-w:hover{background:#e8e8e8}
+.btn-ol{border-color:var(--k);color:var(--k)}
+.btn-ol:hover{background:var(--k);color:var(--w)}
+.btn-olw{border-color:rgba(255,255,255,.3);color:var(--w)}
+.btn-olw:hover{border-color:var(--w);background:rgba(255,255,255,.06)}
+
+/* PORTAL PREVIEW */
+.portal{background:var(--g);padding:80px 0}
+.portal-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.portal-text{padding:0 52px 0 0;display:flex;flex-direction:column;justify-content:center}
+.portal-mockup{background:var(--w);border:1px solid var(--rule);overflow:hidden}
+.mockup-bar{background:var(--k);padding:12px 20px;display:flex;justify-content:space-between;align-items:center}
+.mockup-logo{font-family:'Archivo Black',sans-serif;font-size:13px;letter-spacing:5px;color:var(--w)}
+.mockup-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.3)}
+.mockup-body{padding:28px}
+.mockup-title{font-family:'Archivo Black',sans-serif;font-size:18px;margin-bottom:4px}
+.mockup-sub{font-size:11px;color:var(--sub);margin-bottom:20px}
+.progress-row{display:flex;justify-content:space-between;margin-bottom:8px}
+.progress-row span{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--sub)}
+.progress-track{height:3px;background:var(--rule);margin-bottom:20px}
+.progress-fill{height:100%;width:60%;background:var(--k)}
+.fase{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.fase-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.fase-dot.done{background:var(--k)}
+.fase-dot.active{background:var(--k);box-shadow:0 0 0 3px rgba(0,0,0,.12)}
+.fase-dot.pending{background:var(--rule);border:1px solid var(--rule)}
+.fase-label{font-size:12px;flex:1}
+.fase-badge{font-size:10px;padding:2px 8px;background:var(--g);color:var(--sub);border:1px solid var(--rule)}
+.fase-badge.done{background:rgba(0,0,0,.06);color:var(--k)}
+
+/* PRODUCTOS PAGE */
+.productos-hero{position:relative;height:400px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.productos-hero img{position:absolute;inset:0;filter:grayscale(100%) contrast(1.05)}
+.productos-hero-title{position:relative;z-index:2;font-family:'Archivo Black',sans-serif;font-size:clamp(60px,10vw,140px);text-transform:uppercase;line-height:.85;color:var(--k);padding:0 40px 0;background:var(--w)}
+.productos-grid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--rule);margin-top:0}
+.producto-card{border-right:1px solid var(--rule);cursor:pointer;transition:background .15s}
+.producto-card:last-child{border-right:none}
+.producto-card:hover{background:var(--g)}
+.producto-img{aspect-ratio:3/4;background:var(--g);overflow:hidden;position:relative}
+.producto-img img{filter:grayscale(100%) contrast(1.05);transition:transform .4s ease}
+.producto-card:hover .producto-img img{transform:scale(1.04)}
+.producto-info{padding:16px 20px 24px;border-top:1px solid var(--rule)}
+.producto-name{font-family:'Archivo Black',sans-serif;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px}
+.producto-desc{font-size:12px;color:var(--sub);line-height:1.55}
+
+/* PROPUESTA PAGE */
+.propuesta-hero{background:var(--k);padding:100px 40px 80px}
+.propuesta-hero-title{font-family:'Archivo Black',sans-serif;font-size:clamp(52px,8vw,110px);text-transform:uppercase;color:var(--w);line-height:.85;letter-spacing:-2px}
+.propuesta-steps{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid rgba(255,255,255,.1);margin-top:60px}
+.propuesta-step{padding:40px 36px;border-right:1px solid rgba(255,255,255,.1)}
+.propuesta-step:last-child{border-right:none}
+.ps-num{font-family:'Archivo Black',sans-serif;font-size:72px;color:rgba(255,255,255,.06);line-height:1;margin-bottom:16px}
+.ps-title{font-family:'Archivo Black',sans-serif;font-size:15px;letter-spacing:1px;text-transform:uppercase;color:var(--w);margin-bottom:8px}
+.ps-desc{font-size:13px;color:rgba(255,255,255,.38);line-height:1.7}
+
+/* MOBILE */
+.mobile-menu{display:none;position:fixed;inset:0;background:var(--w);z-index:200;flex-direction:column}
+.mobile-menu.open{display:flex}
+.mobile-menu-header{padding:0 20px;height:64px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rule)}
+.mobile-menu nav{flex:1;display:flex;flex-direction:column}
+.mobile-menu nav a,.mobile-menu nav button{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;font-size:13px;letter-spacing:2px;text-transform:uppercase;border-bottom:1px solid var(--rule);color:var(--k);text-decoration:none;background:none;border-left:none;border-right:none;border-top:none;cursor:pointer;font-family:'Archivo',sans-serif;width:100%;text-align:left}
+.mobile-menu-footer{padding:20px;border-top:1px solid var(--rule)}
+
+/* PAGE SYSTEM */
+.page{display:none}
+.page.active{display:block}
+
+@media(max-width:960px){
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:flex}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat:nth-child(2){border-right:none}
+  .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--rule)}
+  .servicios-grid{grid-template-columns:1fr;gap:40px}
+  .proceso-grid{grid-template-columns:1fr}
+  .paso{border-right:none;border-bottom:1px solid rgba(255,255,255,.1)}
+  .paso:last-child{border-bottom:none}
+  .tab-panel.active{grid-template-columns:1fr}
+  .tab-img{display:none}
+  .calc-grid{grid-template-columns:1fr}
+  .casos-grid{grid-template-columns:1fr}
+  .caso{border-right:none;border-bottom:1px solid var(--rule)}
+  .caso:last-child{border-bottom:none}
+  .contacto-grid{grid-template-columns:1fr}
+  .portal-grid{grid-template-columns:1fr}
+  .portal-text{padding:0 0 40px}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .productos-grid{grid-template-columns:1fr 1fr}
+  .producto-card:nth-child(2){border-right:none}
+  .propuesta-steps{grid-template-columns:1fr}
+  .propuesta-step{border-right:none;border-bottom:1px solid rgba(255,255,255,.1)}
+}
+@media(max-width:640px){
+  .nav-inner{padding:0 16px}
+  .hero-content{padding:0 20px}
+  .hero-sub-row{flex-direction:column;align-items:flex-start;gap:20px;padding:20px}
+  .section-inner{padding:0 20px}
+  .section{padding:52px 0}
+  .tabs{overflow-x:auto}
+  .tab-content{padding:28px 20px}
+  .calc-controls,.calc-result{padding:28px 20px}
+  .contacto-left{padding:48px 20px}
+  .contacto-right{padding:40px 20px}
+  .footer-cta{padding:40px 20px}
+  .footer-grid{grid-template-columns:1fr;padding:32px 20px 24px}
+  .footer-bottom{padding:12px 20px}
+  .productos-hero-title{padding:0 20px}
+  .propuesta-hero{padding:80px 20px 60px}
+  .productos-grid{grid-template-columns:1fr}
+  .producto-card{border-right:none;border-bottom:1px solid var(--rule)}
+}
+</style>
+</head>
+<body>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu-header">
+    <span style="font-family:'Archivo Black',sans-serif;font-size:18px;letter-spacing:7px">KENO</span>
+    <button onclick="closeMobile()" style="background:none;border:none;cursor:pointer;font-size:20px;color:#888">✕</button>
+  </div>
+  <nav>
+    <button onclick="showPage('inicio');closeMobile()">Inicio <span>→</span></button>
+    <button onclick="showPage('propuesta');closeMobile()">Propuesta <span>→</span></button>
+    <button onclick="showPage('productos');closeMobile()">Productos <span>→</span></button>
+    <button onclick="navContacto();closeMobile()">Contacto <span>→</span></button>
+  </nav>
+  <div class="mobile-menu-footer">
+    <button class="btn btn-k" style="width:100%" onclick="navContacto();closeMobile()">Solicitar propuesta gratis</button>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item"><strong>47</strong> EQUIPOS</span><span class="ticker-sep"> · </span>
+    <span class="ticker-item">DISEÑO GRATIS</span><span class="ticker-sep"> · </span>
+    <span class="ticker-item"><strong>18</strong> DÍAS DE ENTREGA</span><span class="ticker-sep"> · </span>
+    <span class="ticker-item">TODA ESPAÑA</span><span class="ticker-sep"> · </span>
+    <span class="ticker-item">SPONSORS INCLUIDOS</span><span class="ticker-sep"> · </span>
+    <span class="ticker-item"><strong>47</strong> EQUIPOS</span><span class="ticker-sep"> · </span>
+    <span class="ticker-item">DISEÑO GRATIS</span><span class="ticker-sep"> · </span>
+    <span class="ticker-item"><strong>18</strong> DÍAS DE ENTREGA</span><span class="ticker-sep"> · </span>
+    <span class="ticker-item">TODA ESPAÑA</span><span class="ticker-sep"> · </span>
+    <span class="ticker-item">SPONSORS INCLUIDOS</span><span class="ticker-sep"> · </span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="nav-inner">
+    <button class="nav-logo" onclick="showPage('inicio')">KENO</button>
+    <ul class="nav-links">
+      <li><a href="#" onclick="showPage('inicio');return false">Inicio</a></li>
+      <li><a href="#" onclick="showPage('propuesta');return false">Propuesta</a></li>
+      <li><a href="#" onclick="showPage('productos');return false">Productos</a></li>
+      <li><a href="#" onclick="navContacto();return false">Contacto</a></li>
+    </ul>
+    <div style="display:flex;align-items:center;gap:16px">
+      <button class="nav-cta" onclick="navContacto()">Propuesta gratis</button>
+      <button class="hamburger" onclick="openMobile()" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════ PÁGINA INICIO ═══════════════ -->
+<div class="page active" id="page-inicio">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?w=1600&q=80&auto=format&fit=crop" alt="Fútbol vintage blanco y negro"/>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1 class="hero-headline">HAZ QUE TU<br/>EQUIPO VISTA<br/>COMO LOS<br/>GRANDES</h1>
+    </div>
+    <div class="hero-sub-row">
+      <p class="hero-desc">Equipaciones personalizadas para clubes, torneos y ligas de empresa. Diseño gratis, gestión completa, y buscamos el sponsor que lo pague.</p>
+      <div class="hero-actions">
+        <button class="btn btn-k" onclick="goTo('contacto-section')">Solicitar propuesta</button>
+        <button class="btn btn-ol" onclick="goTo('proceso-section')">Cómo funciona</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats" id="stats-section">
+    <div class="stat">
+      <div class="stat-num" data-target="47">0</div>
+      <div class="stat-label">Equipos esta temporada</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" data-target="12">0</div>
+      <div class="stat-label">Sponsors cerrados</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" data-target="38" data-suffix="%">-0%</div>
+      <div class="stat-label">Ahorro medio</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" data-target="18" data-suffix="d">0d</div>
+      <div class="stat-label">Entrega media</div>
+    </div>
+  </div>
+
+  <!-- SERVICIOS -->
+  <section class="section servicios" id="servicios-section">
+    <div class="section-inner">
+      <div class="servicios-grid">
+        <div>
+          <div class="section-eyebrow">Lo que hacemos</div>
+          <h2 class="section-title">NUESTROS<br/>SERVICIOS</h2>
+          <p style="font-size:14px;color:var(--sub);line-height:1.75;margin-top:20px;margin-bottom:32px;max-width:360px">Todo lo que necesita tu equipo para vestir bien esta temporada. Sin complicaciones.</p>
+          <button class="btn btn-k" onclick="goTo('contacto-section')">Trabajar con nosotros</button>
+        </div>
+        <div>
+          <div class="accordion-item">
+            <button class="accordion-btn" onclick="toggleAccordion(this)">
+              <span class="accordion-label">Diseño exclusivo</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-body">Diseño personalizado desde cero o adaptación de tu identidad. Mockup del kit antes de producir, sin coste. Nunca se fabrica sin tu aprobación.</div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-btn" onclick="toggleAccordion(this)">
+              <span class="accordion-label">Producto nacional</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-body">Fabricación con proveedores homologados en España y Portugal. Control de calidad en cada pedido antes de la entrega en tu sede.</div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-btn" onclick="toggleAccordion(this)">
+              <span class="accordion-label">Plazos garantizados</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-body">Entrega media de 18 días desde la aprobación del diseño. Opción express en 7 días para pedidos urgentes. Si tienes fecha límite, te damos solución.</div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-btn" onclick="toggleAccordion(this)">
+              <span class="accordion-label">Gestión integral</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-body">Nos encargamos de todo: diseño, producción, búsqueda de sponsor y entrega. Tú solo apruebas el diseño y dices cuándo quieres recibirlo.</div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-btn" onclick="toggleAccordion(this)">
+              <span class="accordion-label">Atención personalizada</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-body">Un asesor único de principio a fin. Portal privado para seguir tu pedido en tiempo real: diseño, producción, QC y entrega.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- PROCESO -->
+  <section class="proceso" id="proceso-section">
+    <div class="section-inner">
+      <div class="section-eyebrow" style="color:rgba(255,255,255,.3)">Simple</div>
+      <h2 class="section-title inv">TRES PASOS.<br/>CERO GESTIÓN.</h2>
+      <div class="proceso-grid">
+        <div class="paso">
+          <div class="paso-num">01</div>
+          <div class="paso-title">Nos cuentas qué necesitáis</div>
+          <p class="paso-desc">Un formulario, dos minutos. Deporte, número de jugadores y si queréis que busquemos sponsor.</p>
+        </div>
+        <div class="paso">
+          <div class="paso-num">02</div>
+          <div class="paso-title">Propuesta y diseño en 48 h</div>
+          <p class="paso-desc">Diseño personalizado, precio cerrado y candidatos a sponsor de vuestra zona. Sin coste.</p>
+        </div>
+        <div class="paso">
+          <div class="paso-num">03</div>
+          <div class="paso-title">Aprobáis. Entregamos.</div>
+          <p class="paso-desc">Producción, control de calidad y entrega en vuestra sede. Seguimiento en portal privado.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARA QUIEN -->
+  <section class="section audiencias" id="tipos-section">
+    <div class="section-inner">
+      <div class="section-eyebrow">Para quién</div>
+      <h2 class="section-title">DA IGUAL CÓMO<br/>LLAMES A TU EQUIPO.</h2>
+    </div>
+    <div style="margin-top:40px">
+      <div class="tabs" style="max-width:1400px;margin:0 auto;padding:0 40px">
+        <button class="tab-btn active" onclick="switchTab(this,'tab-club')">Club federado</button>
+        <button class="tab-btn" onclick="switchTab(this,'tab-torneo')">Torneo Amigos</button>
+        <button class="tab-btn" onclick="switchTab(this,'tab-empresa')">Liga empresa</button>
+      </div>
+      <div class="tab-panel active" id="tab-club">
+        <div class="tab-img">
+          <img src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=800&q=80&auto=format&fit=crop" alt="Club"/>
+        </div>
+        <div class="tab-content">
+          <div>
+            <div class="tab-eyebrow">Club federado</div>
+            <h3 class="tab-title">FÚTBOL, BALONCESTO,<br/>NATACIÓN, BALONMANO…</h3>
+            <p class="tab-desc">Cualquier disciplina y categoría. Diseño, gestión completa y búsqueda de sponsor incluida si se solicita.</p>
+            <ul class="tab-list">
+              <li>Kit completo · camiseta, pantalón, medias</li>
+              <li>Ropa de calentamiento y chaquetas de staff</li>
+              <li>Diseño desde cero o adaptación de identidad</li>
+              <li>Portal privado de seguimiento del pedido</li>
+            </ul>
+          </div>
+          <div>
+            <div class="tab-price">Desde 28 € <span style="font-size:14px;font-weight:300;color:var(--sub)">/jugador</span></div>
+            <div class="tab-price-note">Con sponsor puede bajar a 0 €</div>
+            <button class="btn btn-k" onclick="goTo('contacto-section')">Propuesta para mi club</button>
+          </div>
+        </div>
+      </div>
+      <div class="tab-panel" id="tab-torneo">
+        <div class="tab-img">
+          <img src="https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=800&q=80&auto=format&fit=crop" alt="Torneo"/>
+        </div>
+        <div class="tab-content">
+          <div>
+            <div class="tab-eyebrow">Torneo · Amigos</div>
+            <h3 class="tab-title">NO HACE FALTA<br/>SER CLUB OFICIAL.</h3>
+            <p class="tab-desc">Desde 8 camisetas, sin trámites. Torneos entre amigos, ligas informales o partidos benéficos.</p>
+            <ul class="tab-list">
+              <li>Desde 8 camisetas · sin mínimos absurdos</li>
+              <li>Diseño diferente por equipo en un pedido</li>
+              <li>Número y nombre · plazo express 7 días</li>
+              <li>Pack completo: balones, petos, medallas</li>
+            </ul>
+          </div>
+          <div>
+            <button class="btn btn-k" onclick="goTo('contacto-section')">Propuesta para mi torneo</button>
+          </div>
+        </div>
+      </div>
+      <div class="tab-panel" id="tab-empresa">
+        <div class="tab-img">
+          <img src="https://images.unsplash.com/photo-1522778526097-ce0a22ceb253?w=800&q=80&auto=format&fit=crop" alt="Liga empresa"/>
+        </div>
+        <div class="tab-content">
+          <div>
+            <div class="tab-eyebrow">Liga de empresa</div>
+            <h3 class="tab-title">VARIOS DEPARTAMENTOS,<br/>UN SOLO PEDIDO.</h3>
+            <p class="tab-desc">Hasta 8 diseños distintos. Logo corporativo en todas las prendas. Factura única para RRHH.</p>
+            <ul class="tab-list">
+              <li>Diseño distinto por equipo · imagen coherente</li>
+              <li>Logo corporativo en todas las camisetas</li>
+              <li>Un interlocutor único para RRHH</li>
+              <li>Factura única · gestión centralizada</li>
+            </ul>
+          </div>
+          <div>
+            <div class="tab-price">Desde 16 € <span style="font-size:14px;font-weight:300;color:var(--sub)">/camiseta</span></div>
+            <div class="tab-price-note">La propia empresa puede ser el sponsor</div>
+            <button class="btn btn-k" onclick="goTo('contacto-section')">Propuesta para mi liga</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPONSOR -->
+  <section class="calc" id="calc-section">
+    <div class="section-inner">
+      <div class="section-eyebrow" style="color:rgba(255,255,255,.3)">Sponsors</div>
+      <h2 class="section-title inv">¿Y SI TU EQUIPACIÓN<br/>SALIERA GRATIS?</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:52px">
+        <div style="background:#141414;padding:44px 40px;display:flex;flex-direction:column;justify-content:space-between">
+          <div>
+            <p style="font-size:15px;color:rgba(255,255,255,.5);line-height:1.85;margin-bottom:36px;max-width:420px">Buscamos empresas locales dispuestas a patrocinar tu equipación a cambio de visibilidad. Nosotros gestionamos todo el proceso — tú solo decides si aceptas el acuerdo.</p>
+            <div style="border-top:1px solid rgba(255,255,255,.08)">
+              <div style="display:flex;gap:14px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.06)">
+                <span style="font-size:10px;letter-spacing:2px;color:rgba(255,255,255,.25);flex-shrink:0;width:18px;margin-top:3px">01</span>
+                <div><strong style="font-size:13px;color:#fff;font-weight:500;display:block;margin-bottom:2px">Solicitáis la búsqueda</strong><span style="font-size:12px;color:rgba(255,255,255,.3)">Sin coste al pedir la propuesta.</span></div>
+              </div>
+              <div style="display:flex;gap:14px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.06)">
+                <span style="font-size:10px;letter-spacing:2px;color:rgba(255,255,255,.25);flex-shrink:0;width:18px;margin-top:3px">02</span>
+                <div><strong style="font-size:13px;color:#fff;font-weight:500;display:block;margin-bottom:2px">Contactamos empresas de vuestra zona</strong><span style="font-size:12px;color:rgba(255,255,255,.3)">Negocios locales con ganas de visibilidad.</span></div>
+              </div>
+              <div style="display:flex;gap:14px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.06)">
+                <span style="font-size:10px;letter-spacing:2px;color:rgba(255,255,255,.25);flex-shrink:0;width:18px;margin-top:3px">03</span>
+                <div><strong style="font-size:13px;color:#fff;font-weight:500;display:block;margin-bottom:2px">El sponsor paga, vosotros ahorráis</strong><span style="font-size:12px;color:rgba(255,255,255,.3)">KENO gestiona el contrato de patrocinio.</span></div>
+              </div>
+              <div style="display:flex;gap:14px;padding:16px 0">
+                <span style="font-size:10px;letter-spacing:2px;color:rgba(255,255,255,.25);flex-shrink:0;width:18px;margin-top:3px">04</span>
+                <div><strong style="font-size:13px;color:#fff;font-weight:500;display:block;margin-bottom:2px">Solo cobramos si lo conseguimos</strong><span style="font-size:12px;color:rgba(255,255,255,.3)">Sin acuerdo, sin coste.</span></div>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:32px">
+            <button class="btn btn-w" onclick="goTo('contacto-section')">Quiero sponsor para mi equipación</button>
+          </div>
+        </div>
+        <div style="background:#0E0E0E;padding:44px 40px;display:flex;flex-direction:column;justify-content:center;gap:24px">
+          <div style="border:1px solid rgba(255,255,255,.08);padding:28px">
+            <div style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:16px">Sin sponsor</div>
+            <div style="font-family:'Archivo Black',sans-serif;font-size:36px;color:rgba(255,255,255,.25);text-decoration:line-through;line-height:1">Tu equipación<br/>a precio de mercado</div>
+          </div>
+          <div style="border:1px solid rgba(255,255,255,.2);padding:28px">
+            <div style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:16px">Con sponsor KENO</div>
+            <div style="font-family:'Archivo Black',sans-serif;font-size:36px;color:#fff;line-height:1;margin-bottom:12px">Tu equipación<br/>puede salir gratis.</div>
+            <div style="font-size:12px;color:rgba(255,255,255,.3);line-height:1.65">La empresa patrocinadora cubre parte o la totalidad del coste. Nosotros negociamos por vosotros.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTAL PREVIEW -->
+  <section class="portal section" id="portal-section">
+    <div class="section-inner">
+      <div class="portal-grid">
+        <div class="portal-text">
+          <div class="section-eyebrow">Portal cliente</div>
+          <h2 class="section-title" style="font-size:clamp(32px,4vw,56px);margin-bottom:16px">SEGUIMIENTO<br/>EN TIEMPO REAL.</h2>
+          <p style="font-size:14px;color:var(--sub);line-height:1.75;margin-bottom:28px">Todos los clientes tienen acceso a un portal privado donde ver el estado exacto de su pedido, aprobar diseños, descargar facturas y hablar con su asesor.</p>
+          <div style="border-top:1px solid var(--rule)">
+            <div style="display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--rule)"><div style="width:6px;height:6px;background:var(--k);border-radius:50%;flex-shrink:0;margin-top:7px"></div><div><strong style="font-size:13px;font-weight:500;display:block;margin-bottom:2px">Seguimiento en tiempo real</strong><span style="font-size:12px;color:var(--sub)">Sabes exactamente en qué fase está tu pedido.</span></div></div>
+            <div style="display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--rule)"><div style="width:6px;height:6px;background:var(--k);border-radius:50%;flex-shrink:0;margin-top:7px"></div><div><strong style="font-size:13px;font-weight:500;display:block;margin-bottom:2px">Aprobación de diseños</strong><span style="font-size:12px;color:var(--sub)">Ves el mockup y das el OK antes de producir.</span></div></div>
+            <div style="display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--rule)"><div style="width:6px;height:6px;background:var(--k);border-radius:50%;flex-shrink:0;margin-top:7px"></div><div><strong style="font-size:13px;font-weight:500;display:block;margin-bottom:2px">Facturas y documentos</strong><span style="font-size:12px;color:var(--sub)">Todo centralizado, descargable en un click.</span></div></div>
+            <div style="display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--rule)"><div style="width:6px;height:6px;background:var(--k);border-radius:50%;flex-shrink:0;margin-top:7px"></div><div><strong style="font-size:13px;font-weight:500;display:block;margin-bottom:2px">Chat con tu asesor</strong><span style="font-size:12px;color:var(--sub)">Comunicación directa sin emails perdidos.</span></div></div>
+          </div>
+        </div>
+        <div class="portal-mockup">
+          <div class="mockup-bar"><span class="mockup-logo">KENO</span><span class="mockup-label">Estado del pedido</span></div>
+          <div class="mockup-body">
+            <div class="fase"><div class="fase-dot done"></div><span class="fase-label" style="font-size:13px;font-weight:500">Propuesta aceptada</span><span class="fase-badge done">✓ Completado</span></div>
+            <div class="fase"><div class="fase-dot done"></div><span class="fase-label" style="font-size:13px;font-weight:500">Diseño aprobado</span><span class="fase-badge done">✓ Completado</span></div>
+            <div class="fase"><div class="fase-dot active"></div><span class="fase-label" style="font-size:13px;font-weight:500">Producción en curso</span><span class="fase-badge done" style="background:rgba(0,0,0,.08);color:var(--k)">En proceso</span></div>
+            <div class="fase"><div class="fase-dot pending"></div><span class="fase-label" style="font-size:13px;color:var(--sub)">Control de calidad</span><span class="fase-badge">Pendiente</span></div>
+            <div class="fase" style="border-bottom:none"><div class="fase-dot pending"></div><span class="fase-label" style="font-size:13px;color:var(--sub)">Entrega en sede</span><span class="fase-badge">Pendiente</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASOS REALES -->
+  <section class="casos" id="casos-section">
+    <div class="section-inner">
+      <div class="section-eyebrow">Casos reales</div>
+      <h2 class="section-title">ASÍ FUNCIONA<br/>EN LA PRÁCTICA.</h2>
+      <div class="casos-grid">
+        <div class="caso">
+          <div class="caso-tipo">Club de fútbol · 22 jugadores</div>
+          <p class="caso-sit">Un club amateur necesitaba renovar la equipación completa para la temporada. Presupuesto ajustado, sin margen para extras.</p>
+          <div class="caso-bottom">
+            <p class="caso-res">KENO cerró patrocinio con una autoescuela local. El club pagó 0 €.</p>
+            <div class="caso-pct">100%<span class="caso-pct-note"> ahorro · 1.100 € cubiertos</span></div>
+          </div>
+        </div>
+        <div class="caso">
+          <div class="caso-tipo">Torneo entre amigos · 8 equipos</div>
+          <p class="caso-sit">Grupo de amigos organizando un torneo de verano. Querían camisetas distintas por equipo y no sabían por dónde empezar.</p>
+          <div class="caso-bottom">
+            <p class="caso-res">64 camisetas personalizadas en 9 días. Un bar del barrio puso la mitad.</p>
+            <div class="caso-pct">50%<span class="caso-pct-note"> ahorro · 540 € cubiertos</span></div>
+          </div>
+        </div>
+        <div class="caso">
+          <div class="caso-tipo">Liga de empresa · 6 departamentos</div>
+          <p class="caso-sit">Empresa con liga interna entre departamentos. RRHH quería gestión centralizada y logo corporativo en todas las prendas.</p>
+          <div class="caso-bottom">
+            <p class="caso-res">6 diseños distintos, factura única, entregado antes de la primera jornada.</p>
+            <div class="caso-pct">100%<span class="caso-pct-note"> financiado por la empresa</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq-section">
+    <div class="section-inner">
+      <div style="text-align:center;margin-bottom:0">
+        <div class="section-eyebrow" style="text-align:center">Dudas frecuentes</div>
+        <h2 class="section-title" style="text-align:center">PREGUNTAS QUE<br/>NOS HACEN SIEMPRE.</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">¿Cuánto tiempo tarda desde que pido hasta que recibo la equipación?</span><span class="faq-icon">+</span></button>
+          <div class="faq-a">De media 18 días desde que aprobáis el diseño. El proceso completo suele estar entre 3 y 4 semanas. Si tenéis fecha límite, buscamos la opción más rápida — tenemos proveedores con plazo express de 7 días.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">¿Hay un pedido mínimo?</span><span class="faq-icon">+</span></button>
+          <div class="faq-a">Para clubes y empresas, desde 15 prendas. Para torneos entre amigos, desde 8 camisetas. Si sois menos, hablamos igualmente y buscamos una solución.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">¿Qué pasa si no encontráis sponsor?</span><span class="faq-icon">+</span></button>
+          <div class="faq-a">Nada. La búsqueda de sponsor no tiene coste si no hay acuerdo. Os hacemos la equipación al precio normal y la búsqueda fue gratuita. Solo cobramos comisión si cerramos contrato.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">¿Puedo ver el diseño antes de pagar o producir?</span><span class="faq-icon">+</span></button>
+          <div class="faq-a">Siempre. Propuesta gratuita con diseño → vosotros aprobáis o pedís cambios → solo cuando dais el OK definitivo se lanza la producción. Nunca se produce sin vuestra aprobación expresa.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">¿Puedo cambiar tallas después de hacer el pedido?</span><span class="faq-icon">+</span></button>
+          <div class="faq-a">Antes de producción, sin problema. Una vez en producción depende del proveedor, en la mayoría de casos se puede con un pequeño coste. Después de la entrega, gestionamos cambios dentro de los 15 días siguientes.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="contacto" id="contacto-section">
+    <div class="contacto-grid">
+      <div class="contacto-left">
+        <div style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:12px">Sin compromiso</div>
+        <h2 class="contacto-title">PROPUESTA GRATIS<br/>EN 48 HORAS.</h2>
+        <p class="contacto-desc">Cuéntanos lo básico. En menos de 48 h tenéis diseño y precio. Nada más.</p>
+        <ul class="contacto-points">
+          <li><span class="cp-num">01</span><div><span class="cp-title">Diseño incluido gratis</span><span class="cp-desc">Mockup del kit aunque no cerréis el pedido.</span></div></li>
+          <li><span class="cp-num">02</span><div><span class="cp-title">Sponsor sin riesgo</span><span class="cp-desc">Solo cobramos si encontramos patrocinador.</span></div></li>
+          <li><span class="cp-num">03</span><div><span class="cp-title">Un asesor personal</span><span class="cp-desc">Un interlocutor de principio a fin.</span></div></li>
+          <li><span class="cp-num">04</span><div><span class="cp-title">Sin permanencia</span><span class="cp-desc">Cada temporada decidís si repetís.</span></div></li>
+        </ul>
+      </div>
+      <div class="contacto-right">
+        <div id="formWrapper">
+          <div class="form-fields" style="border:1px solid rgba(255,255,255,.12);padding:28px 24px;display:flex;flex-direction:column;gap:16px">
+            <div class="field"><label>Email de contacto</label><input type="email" id="f-email" placeholder="hola@ejemplo.com"/></div>
+            <div class="field"><label>Teléfono (opcional)</label><input type="tel" id="f-tel" placeholder="+34 600 000 000"/></div>
+            <div class="field"><label>Nombre del equipo / club / empresa</label><input type="text" id="f-nombre" placeholder="Club Esportiu Exemple"/></div>
+            <div class="field"><label>Número de jugadores aproximado</label>
+              <select id="f-cantidad">
+                <option value="">Seleccionar</option>
+                <option>Menos de 20</option>
+                <option>20 – 50</option>
+                <option>50 – 100</option>
+                <option>Más de 100</option>
+              </select>
+            </div>
+            <div class="field"><label>Mensaje (opcional)</label><textarea id="f-mensaje" placeholder="Cuéntanos qué necesitáis..." style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#fff;font-family:'Archivo',sans-serif;font-size:13px;font-weight:300;padding:11px 14px;outline:none;resize:vertical;min-height:80px;border-radius:0"></textarea></div>
+            <label class="check-row"><input type="checkbox" id="f-sponsor"/><span>Quiero que KENO busque un sponsor que financie la equipación</span></label>
+            <button class="submit-btn" onclick="submitForm()" id="submitBtn">Solicitar propuesta gratuita</button>
+            <div class="form-note">Respuesta en 48 h · Sin compromiso</div>
+          </div>
+        </div>
+        <div class="success-msg" id="successMsg">
+          <div class="success-check">✓</div>
+          <div class="success-title">¡Recibido!</div>
+          <p class="success-desc">En menos de 48 horas te contactamos con la propuesta y el diseño. No tienes que hacer nada más.</p>
+          <p style="font-size:12px;color:rgba(255,255,255,.25);margin-top:20px">¿Dudas urgentes? <a href="tel:+34930000000" style="color:rgba(255,255,255,.5);text-decoration:none">+34 93 000 00 00</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- end page-inicio -->
+
+<!-- ═══════════════ PÁGINA PROPUESTA ═══════════════ -->
+<div class="page" id="page-propuesta">
+  <div class="propuesta-hero">
+    <div class="section-eyebrow" style="color:rgba(255,255,255,.3);margin-bottom:16px">Cómo funciona</div>
+    <h1 class="propuesta-hero-title">SOLICITA TU<br/>PROPUESTA<br/>GRATIS.</h1>
+    <p style="font-size:15px;color:rgba(255,255,255,.42);line-height:1.75;max-width:440px;margin-top:24px">En menos de 48 horas tenéis diseño personalizado y precio cerrado. Diseño incluido aunque no cerréis el pedido.</p>
+    <div style="margin-top:36px;display:flex;gap:12px;flex-wrap:wrap">
+      <button class="btn btn-w" onclick="goTo('contacto-section');showPage('inicio')">Solicitar ahora</button>
+      <button class="btn btn-olw" onclick="showPage('inicio');setTimeout(()=>goTo('calc-section'),100)">Calcular precio</button>
+    </div>
+    <div class="propuesta-steps">
+      <div class="propuesta-step">
+        <div class="ps-num">01</div>
+        <div class="ps-title">Rellenas el formulario</div>
+        <p class="ps-desc">Deporte, número de jugadores, si queréis sponsor. Dos minutos, sin compromiso.</p>
+      </div>
+      <div class="propuesta-step">
+        <div class="ps-num">02</div>
+        <div class="ps-title">Propuesta en 48 h</div>
+        <p class="ps-desc">Diseño personalizado del kit, precio cerrado y si pedís sponsor, candidatos de vuestra zona.</p>
+      </div>
+      <div class="propuesta-step">
+        <div class="ps-num">03</div>
+        <div class="ps-title">Aprobáis y entregamos</div>
+        <p class="ps-desc">Dais el OK al diseño, producimos y entregamos en vuestra sede. Seguimiento en portal privado.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Garantías -->
+  <section class="section" style="background:var(--w)">
+    <div class="section-inner">
+      <div class="section-eyebrow">Por qué KENO</div>
+      <h2 class="section-title">GARANTÍAS<br/>REALES.</h2>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--rule);margin-top:52px">
+        <div style="padding:36px 28px;border-right:1px solid var(--rule)">
+          <div style="font-family:'Archivo Black',sans-serif;font-size:44px;line-height:1;margin-bottom:12px">0€</div>
+          <div style="font-size:13px;font-weight:500;margin-bottom:6px">Diseño gratis</div>
+          <div style="font-size:12px;color:var(--sub);line-height:1.65">Mockup del kit incluido aunque no cerréis el pedido.</div>
+        </div>
+        <div style="padding:36px 28px;border-right:1px solid var(--rule)">
+          <div style="font-family:'Archivo Black',sans-serif;font-size:44px;line-height:1;margin-bottom:12px">48h</div>
+          <div style="font-size:13px;font-weight:500;margin-bottom:6px">Propuesta rápida</div>
+          <div style="font-size:12px;color:var(--sub);line-height:1.65">En menos de dos días tenéis precio y diseño.</div>
+        </div>
+        <div style="padding:36px 28px;border-right:1px solid var(--rule)">
+          <div style="font-family:'Archivo Black',sans-serif;font-size:44px;line-height:1;margin-bottom:12px">0%</div>
+          <div style="font-size:13px;font-weight:500;margin-bottom:6px">Sin riesgo en sponsor</div>
+          <div style="font-size:12px;color:var(--sub);line-height:1.65">Solo cobramos comisión si cerramos el patrocinio.</div>
+        </div>
+        <div style="padding:36px 28px">
+          <div style="font-family:'Archivo Black',sans-serif;font-size:44px;line-height:1;margin-bottom:12px">1</div>
+          <div style="font-size:13px;font-weight:500;margin-bottom:6px">Un asesor personal</div>
+          <div style="font-size:12px;color:var(--sub);line-height:1.65">El mismo interlocutor de principio a fin.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA final propuesta -->
+  <section style="background:var(--k);padding:80px 40px;text-align:center">
+    <div style="font-family:'Archivo Black',sans-serif;font-size:clamp(36px,6vw,72px);text-transform:uppercase;color:var(--w);line-height:.88;margin-bottom:24px">¿EMPEZAMOS?</div>
+    <p style="font-size:14px;color:rgba(255,255,255,.38);margin-bottom:32px;max-width:400px;margin-left:auto;margin-right:auto">Rellena el formulario y en 48 h tienes diseño y precio. Sin compromiso.</p>
+    <button class="btn btn-w" onclick="showPage('inicio');setTimeout(()=>goTo('contacto-section'),100)">Solicitar propuesta gratis</button>
+  </section>
+</div>
+
+<!-- ═══════════════ PÁGINA PRODUCTOS ═══════════════ -->
+<div class="page" id="page-productos">
+  <div class="productos-hero">
+    <img src="https://images.unsplash.com/photo-1529900748604-07564a03e7a6?w=1600&q=80&auto=format&fit=crop" alt="Equipaciones"/>
+    <div style="position:absolute;inset:0;background:rgba(0,0,0,.15)"></div>
+    <h1 class="productos-hero-title">PRODUCTOS</h1>
+  </div>
+
+  <section class="section" style="background:var(--w);padding-top:0">
+    <div style="max-width:1400px;margin:0 auto;padding:0 40px">
+      <div class="productos-grid">
+        <div class="producto-card">
+          <div class="producto-img">
+            <img src="https://images.unsplash.com/photo-1562183241-b937e95585b6?w=600&q=80&auto=format&fit=crop" alt="Camisetas"/>
+          </div>
+          <div class="producto-info">
+            <div class="producto-name">Camisetas</div>
+            <div class="producto-desc">Diseño personalizado. Sublimación total o serigrafía. Desde 18 € / ud.</div>
+          </div>
+        </div>
+        <div class="producto-card">
+          <div class="producto-img">
+            <img src="https://images.unsplash.com/photo-1552066344-2464c1135c32?w=600&q=80&auto=format&fit=crop" alt="Pantalones"/>
+          </div>
+          <div class="producto-info">
+            <div class="producto-name">Pantalones</div>
+            <div class="producto-desc">Corte deportivo, tallas XS–3XL. Combinables con cualquier camiseta. Desde 12 € / ud.</div>
+          </div>
+        </div>
+        <div class="producto-card">
+          <div class="producto-img">
+            <img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?w=600&q=80&auto=format&fit=crop" alt="Chandal"/>
+          </div>
+          <div class="producto-info">
+            <div class="producto-name">Chandal</div>
+            <div class="producto-desc">Calentamiento completo. Chaqueta + pantalón. Logo y número incluidos. Desde 38 € / set.</div>
+          </div>
+        </div>
+        <div class="producto-card">
+          <div class="producto-img">
+            <img src="https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=600&q=80&auto=format&fit=crop" alt="Kit completo"/>
+          </div>
+          <div class="producto-info">
+            <div class="producto-name">Kit completo</div>
+            <div class="producto-desc">Camiseta + pantalón + medias + calentamiento. Todo coordinado. Desde 52 € / jugador.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Más productos -->
+  <section class="section" style="background:var(--g)">
+    <div class="section-inner">
+      <div class="section-eyebrow">También hacemos</div>
+      <h2 class="section-title">ACCESORIOS<br/>Y EXTRAS.</h2>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--rule);margin-top:52px">
+        <div style="padding:28px 24px;border-right:1px solid var(--rule)">
+          <div style="font-family:'Archivo Black',sans-serif;font-size:16px;text-transform:uppercase;margin-bottom:8px">Medias</div>
+          <div style="font-size:12px;color:var(--sub);line-height:1.65">Diseño propio o color liso. Coordinadas con el kit. Desde 4 € / par.</div>
+        </div>
+        <div style="padding:28px 24px;border-right:1px solid var(--rule)">
+          <div style="font-family:'Archivo Black',sans-serif;font-size:16px;text-transform:uppercase;margin-bottom:8px">Petos</div>
+          <div style="font-size:12px;color:var(--sub);line-height:1.65">Para entrenamientos y partidos internos. Pack de 10 desde 60 €.</div>
+        </div>
+        <div style="padding:28px 24px;border-right:1px solid var(--rule)">
+          <div style="font-family:'Archivo Black',sans-serif;font-size:16px;text-transform:uppercase;margin-bottom:8px">Balones</div>
+          <div style="font-size:12px;color:var(--sub);line-height:1.65">Con logo del club o sponsor. Fútbol, baloncesto, balonmano. Desde 18 € / ud.</div>
+        </div>
+        <div style="padding:28px 24px">
+          <div style="font-family:'Archivo Black',sans-serif;font-size:16px;text-transform:uppercase;margin-bottom:8px">Bolsas</div>
+          <div style="font-size:12px;color:var(--sub);line-height:1.65">Mochilas y bolsas de deporte con nombre y número. Desde 22 € / ud.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--k);padding:80px 40px;text-align:center">
+    <div style="font-family:'Archivo Black',sans-serif;font-size:clamp(36px,6vw,72px);text-transform:uppercase;color:var(--w);line-height:.88;margin-bottom:24px">PIDE TU PROPUESTA.<br/>EL DISEÑO ES GRATIS.</div>
+    <button class="btn btn-w" onclick="showPage('inicio');setTimeout(()=>goTo('contacto-section'),100)">Solicitar propuesta</button>
+  </section>
+</div>
+
+<!-- FOOTER (siempre visible) -->
+<footer>
+
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">KENO</div>
+      <div class="footer-tagline">Equipaciones · Diseño · Sponsors<br/>Toda España · hola@kenosport.com</div>
+    </div>
+    <div>
+      <div class="footer-col-title">Navegación</div>
+      <ul class="footer-links">
+        <li><button onclick="showPage('inicio');window.scrollTo(0,0)">Inicio</button></li>
+        <li><button onclick="showPage('propuesta');window.scrollTo(0,0)">Propuesta</button></li>
+        <li><button onclick="showPage('productos');window.scrollTo(0,0)">Productos</button></li>
+        <li><button onclick="showPage('inicio');setTimeout(()=>goTo('contacto-section'),100)">Contacto</button></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contacto</div>
+      <ul class="footer-links">
+        <li><a href="mailto:hola@kenosport.com">hola@kenosport.com</a></li>
+        <li><a href="tel:+34930000000">+34 93 000 00 00</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">WhatsApp</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 KENO Sport</span>
+    <span class="footer-copy">Equipaciones deportivas · Toda España</span>
+  </div>
+</footer>
+
+<script>
+// PAGE SYSTEM
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function goTo(id) {
+  const el = document.getElementById(id);
+  if (el) {
+    const offset = el.getBoundingClientRect().top + window.scrollY - 70;
+    window.scrollTo({ top: offset, behavior: 'smooth' });
+  }
+}
+
+function navContacto() {
+  showPage('inicio');
+  setTimeout(() => goTo('contacto-section'), 80);
+}
+
+// NAV SCROLL
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// MOBILE MENU
+function openMobile() { document.getElementById('mobileMenu').classList.add('open'); }
+function closeMobile() { document.getElementById('mobileMenu').classList.remove('open'); }
+
+// ACCORDION
+function toggleAccordion(btn) {
+  const body = btn.nextElementSibling;
+  const icon = btn.querySelector('.accordion-icon');
+  const isOpen = body.classList.contains('open');
+  document.querySelectorAll('.accordion-body').forEach(b => b.classList.remove('open'));
+  document.querySelectorAll('.accordion-icon').forEach(i => i.classList.remove('open'));
+  if (!isOpen) { body.classList.add('open'); icon.classList.add('open'); }
+}
+
+// TABS
+function switchTab(btn, id) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(id).classList.add('active');
+}
+
+// FAQ
+function toggleFaq(btn) {
+  const a = btn.nextElementSibling;
+  const icon = btn.querySelector('.faq-icon');
+  const isOpen = a.classList.contains('open');
+  document.querySelectorAll('.faq-a').forEach(x => x.classList.remove('open'));
+  document.querySelectorAll('.faq-q').forEach(x => x.classList.remove('open'));
+  document.querySelectorAll('.faq-icon').forEach(x => x.classList.remove('open'));
+  if (!isOpen) { a.classList.add('open'); btn.classList.add('open'); icon.classList.add('open'); }
+}
+
+// CALCULADOR
+let kitPrice = 28, sponsorPct = 0.35;
+
+function selectKit(btn, key, price) {
+  ['basico','completo','premium'].forEach(k => {
+    document.getElementById('dot-'+k).classList.remove('sel');
+    document.getElementById('txt-'+k).classList.remove('sel');
+  });
+  document.getElementById('dot-'+key).classList.add('sel');
+  document.getElementById('txt-'+key).classList.add('sel');
+  kitPrice = price;
+  updateCalc();
+}
+
+function selectSponsor(btn, key, pct) {
+  ['ninguno','parcial','completo'].forEach(k => {
+    document.getElementById('sdot-'+k).classList.remove('sel');
+    document.getElementById('stxt-'+k).classList.remove('sel');
+  });
+  document.getElementById('sdot-'+key).classList.add('sel');
+  document.getElementById('stxt-'+key).classList.add('sel');
+  sponsorPct = pct;
+  updateCalc();
+}
+
+function updateCalc() {
+  const j = +document.getElementById('jugadoresRange').value;
+  document.getElementById('jugadoresVal').textContent = j;
+  const base = j * kitPrice;
+  const ahorro = Math.round(base * sponsorPct);
+  const final = base - ahorro;
+  document.getElementById('baseVal').textContent = base.toLocaleString('es') + ' €';
+  document.getElementById('ahorroVal').textContent = ahorro.toLocaleString('es') + ' €';
+  const rb = document.getElementById('resultBig');
+  rb.textContent = final === 0 ? '0 €' : final.toLocaleString('es') + ' €';
+  rb.classList.toggle('zero', final === 0);
+  document.getElementById('sponsorBar').style.display = ahorro > 0 ? 'block' : 'none';
+  document.getElementById('sponsorFill').style.width = (ahorro/base*100) + '%';
+  document.getElementById('savingBadge').style.display = ahorro > 0 ? 'inline-flex' : 'none';
+  document.getElementById('savingVal').textContent = ahorro.toLocaleString('es') + ' €';
+  document.getElementById('calcNote').textContent = 'Estimación orientativa · ' + j + ' jugadores.';
+}
+
+// CONTACTO TIPO
+function switchTipo(btn, tipo) {
+  document.querySelectorAll('.tipo-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  const nombres = { club: ['Nombre del club','Club Esportiu Exemple','Jugadores aproximados'], torneo: ['Nombre del torneo','Torneig Sant Joan 2025','Número de equipos'], empresa: ['Nombre de la empresa','Empresa S.L.','Número de equipos'] };
+  const opts = { club: ['Menos de 20','20 – 50','50 – 100','Más de 100'], torneo: ['2 – 4','5 – 8','Más de 8'], empresa: ['2 – 4','5 – 8','Más de 8'] };
+  document.getElementById('f-nombre-label').textContent = nombres[tipo][0];
+  document.getElementById('f-nombre').placeholder = nombres[tipo][1];
+  document.getElementById('f-cantidad-label').textContent = nombres[tipo][2];
+  const sel = document.getElementById('f-cantidad');
+  sel.innerHTML = '<option value="">Seleccionar</option>' + opts[tipo].map(o => '<option>'+o+'</option>').join('');
+}
+
+// SUBMIT FORM
+function submitForm() {
+  const email = document.getElementById('f-email').value;
+  if (!email) { document.getElementById('f-email').focus(); return; }
+  const btn = document.getElementById('submitBtn');
+  btn.textContent = 'Enviando…';
+  btn.style.opacity = '.7';
+  setTimeout(() => {
+    document.getElementById('formWrapper').style.display = 'none';
+    document.getElementById('successMsg').classList.add('show');
+  }, 1400);
+}
+
+// COUNTER ANIMATION
+function animateCounters() {
+  document.querySelectorAll('.stat-num[data-target]').forEach(el => {
+    const target = +el.dataset.target;
+    const suffix = el.dataset.suffix || '';
+    const prefix = target === 38 ? '-' : '';
+    let start = null;
+    const step = ts => {
+      if (!start) start = ts;
+      const p = Math.min((ts - start) / 1200, 1);
+      el.textContent = prefix + Math.floor(p * target) + suffix;
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+}
+const statsObs = new IntersectionObserver(entries => {
+  if (entries[0].isIntersecting) { animateCounters(); statsObs.disconnect(); }
+}, { threshold: 0.3 });
+const statsEl = document.getElementById('stats-section');
+if (statsEl) statsObs.observe(statsEl);
+</script>
+</body>
+</html>
